@@ -1,6 +1,6 @@
 <li>
-    <h3>{{ forloop.counter }}. {{ tarea.titulo }}</h3>
-    <p><strong>Descripción:</strong> {{ tarea.descripcion }}</p>
+    <h3>{{ forloop.counter }}. {{ tarea.titulo | upper}}</h3>
+    <p><strong>Descripción:</strong> {{ tarea.descripcion | truncatechars:60 }}</p>
     <p><strong>Prioridad:</strong>
         {% if tarea.prioridad > 10000 %}
             Alta ({{ tarea.prioridad }})
@@ -11,9 +11,9 @@
         {% endif %}
     </p>
     <p><strong>Estado:</strong> {{ tarea.estado }}</p>
-    <p><strong>Completada:</strong> {{ tarea.completada }}</p>
-    <p><strong>Fecha creación:</strong> {{ tarea.fecha_creacion }}</p>
-    <p><strong>Hora vencimiento:</strong> {{ tarea.hora_vencimiento }}</p>
+    <p><strong>Completada:</strong> {{ tarea.completada | yesno:"Si,No" }}</p>
+    <p><strong>Fecha creación:</strong> {{ tarea.fecha_creacion | date:"d/m/Y" }}</p>
+    <p><strong>Hora vencimiento:</strong> {{ tarea.hora_vencimiento |time:"H:i" }}</p>
     <p><strong>Creador:</strong> {{ tarea.creador.nombre }}</p>
     <hr>
 </li>

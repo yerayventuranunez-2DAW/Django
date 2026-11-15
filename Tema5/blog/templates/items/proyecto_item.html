@@ -1,7 +1,7 @@
 <li>
-    <h3>{{ forloop.counter }}. {{ proyecto.nombre }}</h3>
-    <p><strong>Descripción:</strong> {{ proyecto.descripcion }}</p>
-    <p><strong>Duración estimada:</strong> {{ proyecto.duracion_estimada }}
+    <h3>{{ forloop.counter }}. {{ proyecto.nombre | capfirst }}</h3>
+    <p><strong>Descripción:</strong> {{ proyecto.descripcion | default:"Sin descripcion" }}</p>
+    <p><strong>Duración estimada:</strong> {{ proyecto.duracion_estimada | floatformat:1 }}
         {% if proyecto.duracion_estimada > 30 or proyecto.duracion_estimada == 0 %}
             (proyecto largo o sin estimar)
         {% endif %}
@@ -15,7 +15,7 @@
         {% endif %}
     </p>
     <p><strong>Usuarios asignados:</strong>
-        {% for usuario in proyecto.usuarios.all %}
+        {% for usuario in proyecto.usuarios.all | length %}
             {{ usuario.nombre }}{% if not forloop.last %}, {% endif %}
         {% empty %}
             No hay usuarios asignados.
