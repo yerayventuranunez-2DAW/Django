@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block cabecera %}<h1>Selecciona un Comentario para Actualizar</h1>{% endblock %}
+{% block contenido %}
+    <ul>
+        {% for comentario in comentarios %}
+            <li>
+                {{ comentario }} - 
+                <a href="{% url 'actualizar_comentario' comentario.pk %}">Actualizar</a>
+            </li>
+        {% empty %}
+            <li>No hay comentarios registrados.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

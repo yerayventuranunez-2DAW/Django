@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block cabecera %}<h1>Selecciona una Intervención para Eliminar</h1>{% endblock %}
+{% block contenido %}
+    <ul>
+        {% for intervencion in intervenciones %}
+            <li>
+                {{ intervencion }} - 
+                <a href="{% url 'eliminar_intervencion' intervencion.pk %}">Eliminar</a>
+            </li>
+        {% empty %}
+            <li>No hay intervenciones registradas.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

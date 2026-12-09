@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block cabecera %}<h1>Búsquedas Avanzadas</h1>{% endblock %}
+{% block contenido %}
+    <ul>
+        <li><a href="{% url 'buscar_intervencion' %}">Buscar Intervención</a></li>
+        <li><a href="{% url 'buscar_comentario' %}">Buscar Comentario</a></li>
+    </ul>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block cabecera %}<h1>Actualizar Registros</h1>{% endblock %}
+{% block contenido %}
+    <ul>
+        <li><a href="{% url 'lista_actualizar_intervencion' %}">Actualizar Intervención</a></li>
+        <li><a href="{% url 'lista_actualizar_comentario' %}">Actualizar Comentario</a></li>
+    </ul>
+{% endblock %}

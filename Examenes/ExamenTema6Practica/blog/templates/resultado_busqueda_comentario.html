@@ -1,0 +1,18 @@
+<!-- templates/resultado_busqueda_comentario.html -->
+{% extends "base.html" %}
+{% block cabecera %}<h1>Resultados de Búsqueda de Comentarios</h1>{% endblock %}
+{% block contenido %}
+    <pre>{{ mensaje_busqueda }}</pre>
+    <ul>
+        {% for comentario in comentarios %}
+            <li>
+                <strong>{{ comentario.titulo }}</strong> ({{ comentario.puntuacion }}/5) - App: {{ comentario.aplicacion }} - Fecha: {{ comentario.fecha_comentario }}
+                | <a href="{% url 'actualizar_comentario' comentario.pk %}">Actualizar</a>
+                | <a href="{% url 'eliminar_comentario' comentario.pk %}">Eliminar</a>
+            </li>
+        {% empty %}
+            <li>No se encontraron comentarios.</li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'buscar_comentario' %}">Nueva búsqueda</a>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block cabecera %}<h1>Crear Intervención</h1>{% endblock %}
+{% block contenido %}
+    <form action="{% url 'crear_intervencion' %}" method="post">
+        {% csrf_token %}
+        {{ formulario.as_p }}
+        <button type="submit">Guardar</button>
+    </form>
+{% endblock %}

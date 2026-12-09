@@ -1,0 +1,18 @@
+<!-- templates/resultado_busqueda_intervencion.html -->
+{% extends "base.html" %}
+{% block cabecera %}<h1>Resultados de Búsqueda de Intervenciones</h1>{% endblock %}
+{% block contenido %}
+    <pre>{{ mensaje_busqueda }}</pre>
+    <ul>
+        {% for intervencion in intervenciones %}
+            <li>
+                <strong>{{ intervencion.nombre }}</strong> - Riesgo: {{ intervencion.nivel_riesgo }} - Fecha: {{ intervencion.fecha_programada }}
+                | <a href="{% url 'actualizar_intervencion' intervencion.pk %}">Actualizar</a>
+                | <a href="{% url 'eliminar_intervencion' intervencion.pk %}">Eliminar</a>
+            </li>
+        {% empty %}
+            <li>No se encontraron intervenciones.</li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'buscar_intervencion' %}">Nueva búsqueda</a>
+{% endblock %}

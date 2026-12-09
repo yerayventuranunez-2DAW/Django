@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block cabecera %}<h1>Crear Registros</h1>{% endblock %}
+{% block contenido %}
+    <ul>
+        <li><a href="{% url 'crear_intervencion' %}">Crear Intervención</a></li>
+        <li><a href="{% url 'crear_comentario' %}">Crear Comentario</a></li>
+    </ul>
+{% endblock %}
