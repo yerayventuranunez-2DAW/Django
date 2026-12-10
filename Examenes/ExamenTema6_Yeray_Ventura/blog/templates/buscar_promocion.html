@@ -1,0 +1,9 @@
+<!-- templates/buscar_intervencion.html -->
+{% extends "base.html" %}
+{% block cabecera %}<h1>Búsqueda Avanzada de Intervenciones</h1>{% endblock %}
+{% block contenido %}
+    <form action="{% url 'buscar_promocion' %}" method="get">
+        {{ formulario.as_p }}
+        <button type="submit">Buscar</button>
+    </form>
+{% endblock %}

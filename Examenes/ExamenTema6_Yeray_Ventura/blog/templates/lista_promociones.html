@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Trabajadores con descuento</title>
+</head>
+<body>
+
+    <h1>Promociones</h1>
+        <ul>
+            {% for promociones in promocion %}
+            <li>
+                <h2>{{ promocion.nombre }} {{ promocion.descricion }}</h2>
+            </li>
+            {% endfor %}
+        </ul>
+</body>
+</html>

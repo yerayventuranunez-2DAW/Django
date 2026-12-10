@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block cabecera %}<h1>Resultados de Búsqueda de Intervenciones</h1>{% endblock %}
+{% block contenido %}
+    <pre>{{ mensaje_busqueda }}</pre>
+    <ul>
+        {% for intervencion in intervenciones %}
+            <li>
+                <strong>{{ intervencion.nombre }}</strong> - Riesgo: {{ intervencion.nivel_riesgo }} - Fecha: {{ intervencion.fecha_programada }}
+                | <a href="{% url 'actualizar_promocion' promocion.pk %}">Actualizar</a>
+                | <a href="{% url 'eliminar_promociones' promocion.pk %}">Eliminar</a>
+            </li>
+        {% empty %}
+            <li>No se encontraron intervenciones.</li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'buscar_promocion' %}">Nueva búsqueda</a>
+{% endblock %}

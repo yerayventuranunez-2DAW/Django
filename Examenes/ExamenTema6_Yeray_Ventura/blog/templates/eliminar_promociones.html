@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block cabecera %}<h1>Confirmar Eliminación de Intervención</h1>{% endblock %}
+{% block contenido %}
+    <form action="{% url 'eliminar_promociones' promocion.pk %}" method="post">
+        {% csrf_token %}
+        {{ formulario.as_p }}
+        <button type="submit">Eliminar definitivamente</button>
+        <a href="{% url 'lista_eliminar_promociones' %}">Cancelar</a>
+    </form>
+{% endblock %}
